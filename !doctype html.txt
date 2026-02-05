@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Le site de Kamil - Ultra PRO MAX</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0b0f14;color:#fff;overflow-x:hidden;position:relative}
+header{padding:20px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.3);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+header h1{font-weight:800;letter-spacing:1px;text-shadow:0 0 10px #00ffd5}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:500;transition:.3s}
+nav a:hover{color:#38bdf8}
+.hero{height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.hero h2{font-size:3rem;margin-bottom:10px;text-shadow:0 0 15px #38bdf8}
+.hero p{opacity:.8;margin-bottom:20px}
+.btn{padding:12px 25px;border-radius:30px;border:none;background:#38bdf8;color:#000;font-weight:600;cursor:pointer;transition:.3s}
+.btn:hover{transform:scale(1.08);box-shadow:0 0 20px #38bdf8}
+.section{padding:80px 20px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;margin-top:40px}
+.card{background:rgba(255,255,255,.05);padding:30px;border-radius:20px;backdrop-filter:blur(10px);transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 25px rgba(56,189,248,.4)}
+footer{padding:30px;text-align:center;background:rgba(0,0,0,.3);margin-top:50px}
+.glow{position:absolute;width:400px;height:400px;background:#38bdf8;border-radius:50%;filter:blur(150px);opacity:.15;animation:move 12s infinite alternate}
+.glow:nth-child(2){background:#a78bfa;right:0;bottom:0;animation-delay:3s}
+@keyframes move{from{transform:translateY(-50px) rotate(0deg)}to{transform:translateY(50px) rotate(360deg)}}
+input,textarea{width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;transition:.3s}
+input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.2)}
+#particles-js{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<div class="glow"></div>
+<div class="glow"></div>
+
+<header>
+<h1>Le site de Kamil - Ultra PRO MAX</h1>
+<nav>
+<a href="#home">Accueil</a>
+<a href="#about">À propos</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h2>Bienvenue sur mon site 🚀</h2>
+<p>Version finale ULTRA PRO MAX — animations, IA, jeu et effets</p>
+<button class="btn" onclick="scrollToSection('about')">Découvrir</button>
+</section>
+
+<section class="section" id="about">
+<h2>À propos</h2>
+<p>Un site impressionnant avec design moderne, animations interactives et effets futuristes pour impressionner n'importe qui.</p>
+</section>
+
+<section class="section" id="services">
+<h2>Mes capacités</h2>
+<div class="cards">
+<div class="card"><h3>Design</h3><p>Interface moderne avec effets visuels futuristes et animations.</p></div>
+<div class="card"><h3>Créativité</h3><p>Idées uniques et impressionnantes pour marquer les esprits.</p></div>
+<div class="card"><h3>Technologie</h3><p>Site rapide, interactif et prêt pour le web moderne.</p></div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<h2>Contact</h2>
+<p>Envoie un message à Kamil 👇</p>
+<div style="max-width:500px;margin:auto;margin-top:20px">
+<input type="text" placeholder="Ton nom" id="name">
+<input type="email" placeholder="Ton email" id="email">
+<textarea rows="4" placeholder="Ton message" id="msg"></textarea>
+<button class="btn" style="margin-top:10px" onclick="sendMsg()">Envoyer</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 — Le site de Kamil — Tous droits réservés</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+particlesJS('particles-js', {
+  particles: {
+    number:{value:80,density:{enable:true,value_area:800}},
+    color:{value:'#38bdf8'},
+    shape:{type:'circle'},
+    opacity:{value:0.5,random:true},
+    size:{value:3,random:true},
+    line_linked:{enable:true,distance:150,color:'#38bdf8',opacity:0.4,width:1},
+    move:{enable:true,speed:2,direction:'none',random:false,straight:false,out_mode:'out',bounce:false}
+  },
+  interactivity:{detect_on:'canvas',events:{onhover:{enable:true,mode:'repulse'},onclick:{enable:true,mode:'push'},resize:true},modes:{repulse:{distance:100,duration:0.4},push:{particles_nb:4}}},retina_detect:true
+});
+
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function sendMsg(){let n=document.getElementById('name').value;let e=document.getElementById('email').value;let m=document.getElementById('msg').value;if(!n||!e||!m){alert('Remplis tous les champs');return}alert('Message envoyé (simulation) — Merci '+n+' 😎');document.getElementById('name').value='';document.getElementById('email').value='';document.getElementById('msg').value=''}
+</script>
+</body>
+</html>
